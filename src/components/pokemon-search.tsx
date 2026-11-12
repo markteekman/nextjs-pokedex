@@ -3,7 +3,7 @@
 import Fuse from "fuse.js/basic";
 import { ChevronRight, SearchIcon, X } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
   Autocomplete,
   Button,
@@ -25,6 +25,7 @@ export default function PokemonSearch({
   pokemons: PokemonSearchItem[];
 }) {
   const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
   const normalizedQuery = value.trim().toLowerCase();
   const debouncedQuery = useDebounce(normalizedQuery, 250);
   const hasQuery = normalizedQuery.length > 0;
@@ -68,10 +69,18 @@ export default function PokemonSearch({
               <div className="pokemon-search-input-wrap">
                 <SearchIcon size={18} aria-hidden="true" />
                 <Input
+                  ref={inputRef}
                   className="pokemon-search-input"
                   placeholder="e.g. Bulbasaur"
                 />
                 <Button
+                  slot={null}
+                  aria-label="Clear search"
+                  onPress={() => {
+                    setValue("");
+                    // Let the results unmount before restoring autocomplete focus.
+                    requestAnimationFrame(() => inputRef.current?.focus());
+                  }}
                   className={
                     isEmpty
                       ? "pokemon-search-clear invisible"

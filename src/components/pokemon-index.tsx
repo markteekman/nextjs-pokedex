@@ -207,11 +207,7 @@ export default function PokemonIndex({
             aria-disabled={isLoading}
             onClick={loadMore}
           >
-            {isLoading
-              ? "Loading Pokémon…"
-              : hasError
-                ? "Try again"
-                : "Load more Pokémon"}
+            {hasError ? "Try again" : "Load more Pokémon"}
           </button>
         ) : page.pokemons.length > 0 ? (
           <p ref={endRef} tabIndex={-1} className="pokedex-pagination-end">
