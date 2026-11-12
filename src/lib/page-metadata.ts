@@ -11,7 +11,7 @@ export function createPageMetadata(
 ): Metadata {
   const title = `${pageTitle} | Next.js Pokédex App`;
   const image = {
-    url: "/social-preview.png",
+    url: "/social-preview-v2.png",
     width: 1200,
     height: 630,
     type: "image/png",
