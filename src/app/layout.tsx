@@ -17,6 +17,7 @@ const pixelifySans = Pixelify_Sans({
 export const metadata: Metadata = {
   ...createPageMetadata("National Pokédex", POKEDEX_DESCRIPTION),
   metadataBase: SITE_URL,
+  authors: [{ name: "Mark Teekman", url: "https://markteekman.nl" }],
 };
 
 export default function RootLayout({

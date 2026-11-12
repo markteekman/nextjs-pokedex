@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const POKEDEX_DESCRIPTION =
-  "Explore 649 Pokémon in a retro Pokédex, with artwork, types, descriptions, footprints, and cries.";
+  "Explore 649 Pokémon in a retro-inspired Pokédex. Search by name, filter by generation and type, and discover artwork, descriptions, footprints, and cries.";
 
 /** Keep document and social metadata aligned, including the shared preview. */
 export function createPageMetadata(
