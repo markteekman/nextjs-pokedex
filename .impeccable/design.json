@@ -606,7 +606,7 @@
       },
       "dex-index": {
         "displayName": "Dex Index",
-        "purpose": "Overview index metadata only."
+        "purpose": "Overview index metadata only. Use caption size on mobile."
       }
     },
     "shadows": [
@@ -618,7 +618,7 @@
       {
         "name": "screen-bezel",
         "value": "inset 0 2px 2px rgb(255 255 255 / 0.65), inset 0 -3px 4px rgb(53 67 74 / 0.2)",
-        "purpose": "Warm ivory surround extends 20px outside the LCD and has a 24px diagonal cut at lower left; the LCD stays rectangular."
+        "purpose": "The warm ivory surround extends 20px outside the LCD with a 24px diagonal cut at lower left. On mobile the surround and cut shrink to 0.75rem and 1rem."
       },
       {
         "name": "search-inset",
@@ -669,8 +669,8 @@
         "value": "700px"
       },
       {
-        "name": "narrow-shell",
-        "value": "360px"
+        "name": "overview-list-container",
+        "value": "17.5rem"
       },
       {
         "name": "overview-three-columns",
@@ -715,7 +715,7 @@
       "name": "Hardware navigation",
       "kind": "nav",
       "refersTo": "hardware-navigation",
-      "description": "Raised cobalt navigation button, inset on the short desktop control wing whose top aligns with the outer screen bezel. On compact viewports the same links fill five equal columns above the screen, with the row edges aligned to the outer bezel.",
+      "description": "Raised cobalt navigation button on the short desktop control wing. On compact viewports the same links fill five equal columns above the screen in a 3.125rem row aligned with the outer bezel.",
       "html": "<a class=\"ds-nav\" href=\"#home\" aria-label=\"Home\"><svg width=\"28\" height=\"28\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" aria-hidden=\"true\"><path d=\"m3 10 9-7 9 7v11H3Z M9 21v-8h6v8\"/></svg></a>",
       "css": ".ds-nav {display:grid;place-items:center;width:64px;height:64px;border-radius:6px;background:var(--color-pokedex-button-blue,#176bc6);color:white;box-shadow:inset 0 2px 2px rgb(255 255 255 / .18),0 9px 0 var(--color-pokedex-button-blue-edge,#0b3f86),0 14px 16px rgb(0 0 0 / .28);transition:translate 160ms cubic-bezier(.2,0,0,1),box-shadow 160ms cubic-bezier(.2,0,0,1);} .ds-nav:hover,.ds-nav:focus-visible {translate:0 3px;} .ds-nav:focus-visible {outline:3px solid white;outline-offset:4px;} .ds-nav:active,.ds-nav[aria-current=\"page\"] {translate:0 5px;box-shadow:inset 0 4px 7px rgb(0 0 0 / .32),inset 0 -1px 2px rgb(255 255 255 / .12),0 4px 0 var(--color-pokedex-button-blue-edge,#0b3f86),0 4px 8px rgb(0 0 0 / .2);}"
     },
@@ -731,8 +731,8 @@
       "name": "Database cell",
       "kind": "card",
       "refersTo": "database-cell",
-      "description": "Flat grid cell, not a floating card. The labeled artwork space is a preview placeholder; production renders the real Pokémon image.",
-      "html": "<a class=\"ds-cell\" href=\"#bulbasaur\"><span class=\"ds-index\" aria-hidden=\"true\">#0001</span><span class=\"ds-art\" aria-hidden=\"true\">Artwork preview</span><span>Bulbasaur</span><span class=\"ds-cell-types\">Grass · Poison</span></a>",
+      "description": "Desktop grid cell with placeholder artwork. The mobile grid reserves a line for the number. Below 17.5rem of catalog width, a single column of rows places the artwork beside the number, name and types.",
+      "html": "<a class=\"ds-cell\" href=\"#bulbasaur\"><span class=\"ds-index\">#0001</span><span class=\"ds-art\" aria-hidden=\"true\">Artwork preview</span><span>Bulbasaur</span><span class=\"ds-cell-types\">Grass · Poison</span></a>",
       "css": ".ds-cell {font-family:\"Pixelify Sans\",sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:164px;width:180px;padding:12px;border:1px solid var(--screen-rule,rgb(225 253 255 / .52));background:var(--screen-panel,rgb(6 132 174 / .2));color:var(--screen-ink,#063e51);font-size:16px;text-align:center;text-decoration:none;transition:scale 160ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.2,0,0,1);} .ds-index {position:absolute;top:8px;left:10px;font-size:10px;letter-spacing:.04em;font-variant-numeric:tabular-nums;} .ds-art {display:grid;place-items:center;width:88px;height:88px;font-size:10px;} .ds-cell-types {font-size:12px;} .ds-cell:hover,.ds-cell:focus-visible {background:var(--screen-hover,rgb(225 253 255 / .2));} .ds-cell:focus-visible {outline:2px solid var(--screen-ink,#063e51);outline-offset:-4px;} .ds-cell:active {scale:.96;} @media(prefers-reduced-motion:reduce){.ds-cell{transition:none;}}"
     },
     {

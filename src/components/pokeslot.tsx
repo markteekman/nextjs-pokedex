@@ -28,12 +28,10 @@ export function PokeSlot({
         onNavigate={onNavigate}
         className="pokeslot relative flex flex-col items-center gap-2 p-3 text-center"
       >
-        <span className="pokeslot-number" aria-hidden="true">
-          {formatDexNumber(id)}
-        </span>
+        <span className="pokeslot-number">{formatDexNumber(id)}</span>
         {src && <PokeSprite src={src} />}
         <p className="leading-none">{name}</p>
-        <span className="flex flex-wrap justify-center gap-0.5">
+        <span className="pokeslot-types flex flex-wrap justify-center gap-0.5">
           {types.map((pokemonType) => (
             <PokemonTypeBadge key={pokemonType.id} type={pokemonType} />
           ))}

@@ -96,7 +96,7 @@ spacing:
   section: "1.25rem"
   detail: "1.5rem"
   screen: "2rem"
-  mobile-shell-gap: "3rem"
+  mobile-shell-gap: "2.25rem"
 components:
   button-primary:
     backgroundColor: "{colors.lcd-field}"
@@ -199,7 +199,7 @@ Tonal ramps in `.impeccable/design.json` are synthesized reference swatches for 
 
 **Display and body font:** Pixelify Sans, loaded once with `next/font/google`; the application uses Next.js's generated fallback. The portable token stack uses a generic sans-serif fallback.
 
-Page titles use `page-title`, uppercase through the shared index header. Pokémon names are the exception: the detail title is capitalized and scales between `specimen-title` and `specimen-title-max` with `clamp(1.5rem, 5cqi, 2rem)` at line-height 1.1. Detail entry numbers use `record-number`. Overview names remain sentence case with line-height 1.
+The shared index header uses uppercase `page-title` text. On mobile it uses 1.0625rem at weight 500. The detail title is capitalized and scales between `specimen-title` and `specimen-title-max` with `clamp(1.5rem, 5cqi, 2rem)` at line-height 1.1. Detail entry numbers use `record-number`. Overview names remain sentence case with line-height 1 on desktop and 1.15 at weight 500 on mobile.
 
 Body text and search input use `body`; detail entries use line-height 1.5. Supporting explanations use `body-small`; About uses the same size with line-height 1.65 and a reading width up to 65ch. Captions, section labels, counts, and secondary data occupy the smaller tiers. Only overview index numbers use `dex-index`; do not extend that smallest size to instructions or actions. Counts and measurements use tabular numbers.
 
@@ -211,9 +211,9 @@ The device is `min(90vw, 900px)` wide overall. On desktop, a 100px control wing 
 
 At viewport widths of 1100px and above, center the main body by offsetting the overall device toward the wing by half the wing's width (50px). Below that breakpoint, keep the complete device centered so the wing retains room at the viewport edge. Use a logical inset so the alignment follows the inline direction without interfering with the case's entrance transform.
 
-At viewport widths of 700px and below, the reserved wing width becomes zero, its side-panel material disappears, and the main body fills the device width. All routes move the same five navigation links above the screen, in equal columns; do not duplicate navigation for different viewport sizes. Buttons become 3.5rem high and fill their column. Main and navigation container padding become 2rem; the button row extends 20px into its container's inline padding to align both ends with the outer screen bezel. Screen padding becomes 1rem, and the hardware row gap is 3rem. At 360px and below, container padding becomes 1.5rem and navigation gaps become 0.25rem, while the row retains its alignment with the bezel.
+At viewport widths of 700px and below, the wing disappears and the case leaves 0.75rem on each side. The 7rem header holds a 4rem lens and 1.5rem LEDs. The same five links move above the LCD in equal columns, aligned with the outer bezel. Buttons are 3.125rem high. The hardware row gap is 2.25rem, including the 0.75rem bezel. The LCD uses 0.75rem block padding, 0.625rem inline padding and softer scanlines.
 
-The overview has two columns, increasing to three at Tailwind's viewport `lg` breakpoint (64rem). Detail records use two equal columns, specimen left and facts right. At a detail content-container width of 340px or below they stack; the artwork shrinks from a maximum of 14rem to 10rem and the registration circle from 12rem to 9rem.
+The overview has two columns, increasing to three at Tailwind's viewport `lg` breakpoint (64rem). On mobile, a container query switches to a single list when the catalog has less than 17.5rem of usable width. Detail records use two equal columns, specimen left and facts right. At a detail content-container width of 340px or below they stack, with 10rem artwork and a 9rem registration circle.
 
 Search, Filter, and Settings keep their nested scroll areas, with minimum heights that prevent enlarged text from collapsing them: 8em for search results and the settings list, and 12em for the filter form. The outer screen can scroll when surrounding copy needs more room. Search result rows, filter actions, and the detail header wrap; catalog names and settings descriptions can break long words. Filter actions stay outside the options scroller. Detail and About scroll as documents inside the common screen. The shared screen height stays unchanged.
 
@@ -229,7 +229,7 @@ Search uses an inset shadow to feel cut into the display. Grid cells and result 
 
 ## Shapes
 
-The case has broad 2rem corners and an angular clipped header. The bezel uses `bezel` corners with a 1.5rem diagonal cut at its lower left, leaving breathing room around the rounded inner screen; only the physical surround is clipped, leaving the LCD and its focus rings rectangular. Circular geometry belongs to lenses, LEDs, the three recessed header vents, switch thumbs, and the detail registration target. Screen corners and the grid perimeter use `screen`; ordinary controls and panels use `control`; small utility controls and the footprint stamp use `tiny`.
+The case has broad 2rem corners and an angular clipped header. The bezel uses `bezel` corners with a 1.5rem diagonal cut at its lower left. On mobile, the case corners shrink to 1.5rem and the cut to 1rem. Only the physical surround is clipped, leaving the LCD and its focus rings rectangular. Circular geometry belongs to lenses, LEDs, the three recessed header vents, switch thumbs, and the detail registration target. Screen corners and the grid perimeter use `screen`, ordinary controls and panels use `control`, and small utility controls and the footprint stamp use `tiny`.
 
 The short control wing has a straight joining edge, a 1.25rem diagonal cut at its upper outer corner, and `wing` rounding on its outer corners. It remains a narrow extension of the enclosure, with no separate display or opening animation.
 
@@ -241,11 +241,13 @@ Grid perimeter and separators share a real 1px rule. Detail facts and informatio
 
 The index header aligns its uppercase title and optional count along a thin bottom rule, with wrapping when needed. Use it on the overview and utility pages; detail keeps its own record header. Grid links have a minimum height of 10.25rem, 0.75rem padding, an index in the upper left, 88px artwork, a name, and type badges. The entire cell is the link. Hover and focus lighten the cell and lift the sprite 4px; press scales the cell to 0.96. Its focus outline is inset so the grid cannot clip it.
 
+On mobile, reserve a separate line for the 0.75rem index above the artwork. Use 0.375rem inline padding to fit paired badges. Narrow list rows are at least 5.375rem tall, with artwork up to 4.375rem wide beside the number, name and types. Keep the number in the link's accessible name in every layout.
+
 ### Buttons and navigation
 
 Screen actions have a 44px minimum height, compact corners, and strong visible focus. Primary actions use Field/On Field; secondary actions use a pale panel with dark ink. Loading controls retain their label and focus using `aria-disabled` when appropriate; the handler must also guard repeated activation. Error retry uses the established 2px current-color outline variant.
 
-Hardware navigation is a separate component family: cobalt with white icons, plus a yellow Settings variant with dark ink. Icons are 28px; the Settings cog uses 30px as an optical correction, keeping the same stroke weight. Controls are 64px square in a vertical stack on the desktop wing, full-column width above the screen on mobile. Hover moves them 3px down; active/current moves them 5px down and changes the shadow to depressed. Preserve native links, accessible names, and `aria-current`.
+Hardware navigation uses cobalt with white icons, plus a yellow Settings variant with dark ink. Desktop icons are 28px and the Settings cog is 30px. On mobile they shrink to 1.5rem and 1.625rem respectively. Controls are 64px square in a vertical stack on the desktop wing and fill each column above the screen on mobile. Hover moves them 3px down. Active and current states move them 5px down and change the shadow to depressed. Preserve native links, accessible names, and `aria-current`.
 
 The decorative header vents use three 6px recessed circles. On compact viewports they move toward the upper-right edge above the LED row, with closer spacing to avoid crowding the lights. They have no interactive role or extra animation.
 

@@ -160,6 +160,10 @@ body {
   clip-path: polygon(0 0, 100% 0, 100% 42%, 68% 42%, 50% 78%, 0 78%);
 }
 
+.top-shape--shadow {
+  translate: 0 2.5rem;
+}
+
 .pokedex-header-vents {
   display: flex;
   position: absolute;
@@ -386,14 +390,16 @@ body {
 }
 
 .pokedex-screen-bezel::before {
+  --bezel-cut: 1.5rem;
+
   position: absolute;
   z-index: -1;
   clip-path: polygon(
     0 0,
     100% 0,
     100% 100%,
-    1.5rem 100%,
-    0 calc(100% - 1.5rem)
+    var(--bezel-cut) 100%,
+    0 calc(100% - var(--bezel-cut))
   );
   inset: -20px;
   box-shadow:
@@ -426,6 +432,8 @@ body {
 }
 
 .pokedex-screen::before {
+  --scanline: rgb(0 57 78 / 0.12);
+
   position: absolute;
   z-index: 1;
   mix-blend-mode: multiply;
@@ -433,8 +441,7 @@ body {
   background:
     repeating-linear-gradient(
       to bottom,
-      rgb(0 57 78 / 0.12) 0,
-      rgb(0 57 78 / 0.12) 1px,
+      var(--scanline) 0 1px,
       transparent 1px,
       transparent 5px
     ),
@@ -1661,8 +1668,45 @@ body {
 }
 
 @media (max-width: 700px) {
+  body {
+    padding-block-start: 0.5rem;
+  }
+
   .pokedex {
     --pokedex-wing-width: 0px;
+
+    border-radius: 1.5rem;
+    inline-size: calc(100% - 1.5rem);
+  }
+
+  .pokedex::after {
+    translate: 0 1rem;
+    border-radius: 0 0 1.5rem 1.5rem;
+  }
+
+  .pokedex-header {
+    padding: 0.875rem 1.125rem;
+    block-size: 7rem;
+  }
+
+  .top-shape {
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+
+  .top-shape--shadow {
+    translate: 0 1.25rem;
+  }
+
+  .pokedex-light--main {
+    border-width: 0.375rem;
+    inline-size: 4rem;
+    block-size: 4rem;
+  }
+
+  .pokedex-led {
+    border-width: 2px;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
   }
 
   .pokedex-header-vents {
@@ -1673,14 +1717,15 @@ body {
 
   .pokedex .under-plate {
     grid-template-columns: minmax(0, 1fr);
-    gap: 3rem;
-    padding-block: 3rem;
+    gap: 2.25rem;
+    margin-block-end: 0;
+    padding-block: 0.75rem 1.625rem;
   }
 
   .pokedex-main {
     grid-row: 2;
     margin-block-start: 0;
-    padding-inline: 2rem;
+    padding-inline: 1.5rem;
   }
 
   .pokedex-navigation {
@@ -1689,7 +1734,7 @@ body {
     align-self: stretch;
     justify-self: stretch;
     margin: 0;
-    padding: 0 2rem;
+    padding: 0 0.75rem;
     inline-size: auto;
   }
 
@@ -1702,27 +1747,97 @@ body {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 0.5rem;
-    margin-inline: -20px;
   }
 
   .pokedex-nav-button {
     inline-size: 100%;
-    block-size: 3.5rem;
+    block-size: 3.125rem;
+  }
+
+  .pokedex-nav-button svg {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  .pokedex-nav-button--settings svg {
+    inline-size: 1.625rem;
+    block-size: 1.625rem;
+  }
+
+  .pokedex-screen-bezel::before {
+    --bezel-cut: 1rem;
+
+    inset: -0.75rem;
+  }
+
+  .pokedex-screen::before {
+    --scanline: rgb(0 57 78 / 0.065);
   }
 
   .pokedex-screen .pokedex-screen-content {
-    padding: 1rem;
+    padding: 0.75rem 0.625rem;
+  }
+
+  .pokedex-index {
+    container: catalog / inline-size;
+  }
+
+  .pokedex-index-header {
+    column-gap: 0.5rem;
+  }
+
+  .pokedex-index-header h1 {
+    font-weight: 500;
+    font-size: 1.0625rem;
+  }
+
+  .pokeslot {
+    gap: 0.375rem;
+    padding: 0.5rem 0.375rem 0.625rem;
+    block-size: 100%;
+  }
+
+  .pokeslot-number {
+    position: static;
+    align-self: flex-start;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  .pokeslot > p {
+    font-weight: 500;
+    line-height: 1.15;
   }
 }
 
-@media (max-width: 360px) {
-  .pokedex-main,
-  .pokedex-navigation {
-    padding-inline: 1.5rem;
+/* Switch to rows when two cells can no longer fit paired type badges. */
+@container catalog (inline-size < 17.5rem) {
+  .pokedex-grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  .pokedex-nav-list {
-    gap: 0.25rem;
+  .pokeslot {
+    display: grid;
+    grid-template-columns: min(30%, 4.375rem) minmax(0, 1fr);
+    align-content: center;
+    gap: 0.25rem 0.625rem;
+    padding: 0.5rem;
+    min-block-size: 5.375rem;
+    text-align: start;
+  }
+
+  .pokeslot-image {
+    grid-row: 1 / 4;
+    grid-column: 1;
+    inline-size: 100%;
+  }
+
+  .pokeslot > :not(.pokeslot-image) {
+    grid-column: 2;
+  }
+
+  .pokeslot-types {
+    justify-content: flex-start;
   }
 }
 
