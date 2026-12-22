@@ -31,6 +31,9 @@ colors:
   lcd-grid-rule: "rgb(225 253 255 / 0.52)"
   lcd-grid-cell: "rgb(6 132 174 / 0.2)"
   lcd-cell-pressed: "rgb(6 89 124 / 0.12)"
+  lcd-type: "rgb(231 252 255 / 0.5)"
+  lcd-type-ink: "#14384a"
+  lcd-type-detail: "#263451"
   clear-screen: "#c5e8f1"
   clear-ink: "#042a3a"
   clear-rule: "#315f70"
@@ -146,6 +149,16 @@ components:
     textColor: "{colors.lcd-ink}"
     rounded: "{rounded.tiny}"
     padding: "0.5rem 0.75rem"
+  type-label:
+    backgroundColor: "{colors.lcd-type}"
+    textColor: "{colors.lcd-type-ink}"
+    rounded: "{rounded.control}"
+    padding: "0.0625rem 0.125rem"
+  type-label-detail:
+    backgroundColor: "{colors.lcd-type-detail}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.control}"
+    padding: "0.125em 0.25em"
   type-label-clear:
     backgroundColor: "{colors.clear-panel}"
     textColor: "{colors.clear-ink}"
@@ -189,7 +202,7 @@ These translucent colors are composited surfaces, not standalone text background
 
 ### Enhanced contrast: clear LCD
 
-`data-contrast="enhanced"` on `.pokedex-screen` maps screen roles to the Clear palette: Screen, Ink, Rule/Outline, Field, Field Hover, On Field, Panel, Hover, and Switch Off. The gradient, scanlines, text shadow, and inset screen highlight disappear. A solid rule frames the screen and type labels replace the raster badges. Index numbers are fully opaque in both palettes. The red hardware remains recognizable.
+`data-contrast="enhanced"` on `.pokedex-screen` applies the Clear palette to Screen, Ink, Rule/Outline, Field, Field Hover, On Field, Panel, Hover, and Switch Off. The gradient, scanlines, text shadow, and inset screen highlight disappear. A solid rule frames the screen. Type labels use dark text on a pale panel with a solid outline. Index numbers are fully opaque in both palettes. The red hardware remains recognizable.
 
 **The Screen Roles Rule.** New screen controls must read the existing `--screen-*` roles with appropriate normal-mode fallbacks. A normal-mode color alone is insufficient when the component has an enhanced-contrast state.
 
@@ -243,6 +256,14 @@ The index header aligns its uppercase title and optional count along a thin bott
 
 On mobile, reserve a separate line for the 0.75rem index above the artwork. Use 0.375rem inline padding to fit paired badges. Narrow list rows are at least 5.375rem tall, with artwork up to 4.375rem wide beside the number, name and types. Keep the number in the link's accessible name in every layout.
 
+### Type labels
+
+Render each type name once as text beside a decorative 1em icon. The [local sprite](public/type-icons.svg) contains all 18 icons in PokéAPI type ID order, starting with Normal. Keep the text readable while the icons load.
+
+Overview labels use dark text at weight 500 on a translucent pale blue background. Keep the original capitalization and use 0.875rem on desktop and 0.8125rem on mobile. Between 17.5rem and 18.5rem of catalog width, tighten the icon gap and side padding. Let longer pairs wrap between labels.
+
+Detail labels use white uppercase text at 1rem on a navy background. Enhanced contrast hides the icons, keeps the original capitalization and uses weight 600. In this mode, card labels stay at 0.875rem even on mobile.
+
 ### Buttons and navigation
 
 Screen actions have a 44px minimum height, compact corners, and strong visible focus. Primary actions use Field/On Field; secondary actions use a pale panel with dark ink. Loading controls retain their label and focus using `aria-disabled` when appropriate; the handler must also guard repeated activation. Error retry uses the established 2px current-color outline variant.
@@ -294,6 +315,6 @@ Route loading stays inside the existing LCD and leaves navigation available. The
 - **Don't** add glass cards, floating panel shadows, or overview sprite pedestals.
 - **Don't** use hardware red as another screen action color.
 - **Don't** turn the decorative cry meter into a claim of real waveform analysis.
-- **Don't** hide meaningful type information behind color or an image alone in enhanced contrast.
+- **Don't** rely on color or images alone to identify a Pokémon's types.
 - **Don't** replace the approved font or detail bounce during generic cleanup.
 - **Don't** treat this style guide or a consistency audit as proof of full WCAG conformance.

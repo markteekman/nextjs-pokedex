@@ -439,6 +439,51 @@
           "oklch(95% 0.09010 234.576 / 0.12)"
         ]
       },
+      "lcd-type": {
+        "role": "secondary",
+        "displayName": "Lcd Type",
+        "canonical": "oklch(97.661% 0.02233 207.083 / 0.5)",
+        "tonalRamp": [
+          "oklch(15% 0.02233 207.083 / 0.5)",
+          "oklch(26% 0.02233 207.083 / 0.5)",
+          "oklch(38% 0.02233 207.083 / 0.5)",
+          "oklch(49% 0.02233 207.083 / 0.5)",
+          "oklch(61% 0.02233 207.083 / 0.5)",
+          "oklch(72% 0.02233 207.083 / 0.5)",
+          "oklch(84% 0.02233 207.083 / 0.5)",
+          "oklch(95% 0.02233 207.083 / 0.5)"
+        ]
+      },
+      "lcd-type-ink": {
+        "role": "secondary",
+        "displayName": "Lcd Type Ink",
+        "canonical": "oklch(32.352% 0.05188 233.374)",
+        "tonalRamp": [
+          "oklch(15% 0.05188 233.374)",
+          "oklch(26% 0.05188 233.374)",
+          "oklch(38% 0.05188 233.374)",
+          "oklch(49% 0.05188 233.374)",
+          "oklch(61% 0.05188 233.374)",
+          "oklch(72% 0.05188 233.374)",
+          "oklch(84% 0.05188 233.374)",
+          "oklch(95% 0.05188 233.374)"
+        ]
+      },
+      "lcd-type-detail": {
+        "role": "secondary",
+        "displayName": "Lcd Type Detail",
+        "canonical": "oklch(32.705% 0.05513 263.951)",
+        "tonalRamp": [
+          "oklch(15% 0.05513 263.951)",
+          "oklch(26% 0.05513 263.951)",
+          "oklch(38% 0.05513 263.951)",
+          "oklch(49% 0.05513 263.951)",
+          "oklch(61% 0.05513 263.951)",
+          "oklch(72% 0.05513 263.951)",
+          "oklch(84% 0.05513 263.951)",
+          "oklch(95% 0.05513 263.951)"
+        ]
+      },
       "clear-screen": {
         "role": "secondary",
         "displayName": "Clear Screen",
@@ -732,8 +777,8 @@
       "kind": "card",
       "refersTo": "database-cell",
       "description": "Desktop grid cell with placeholder artwork. The mobile grid reserves a line for the number. Below 17.5rem of catalog width, a single column of rows places the artwork beside the number, name and types.",
-      "html": "<a class=\"ds-cell\" href=\"#bulbasaur\"><span class=\"ds-index\">#0001</span><span class=\"ds-art\" aria-hidden=\"true\">Artwork preview</span><span>Bulbasaur</span><span class=\"ds-cell-types\">Grass · Poison</span></a>",
-      "css": ".ds-cell {font-family:\"Pixelify Sans\",sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:164px;width:180px;padding:12px;border:1px solid var(--screen-rule,rgb(225 253 255 / .52));background:var(--screen-panel,rgb(6 132 174 / .2));color:var(--screen-ink,#063e51);font-size:16px;text-align:center;text-decoration:none;transition:scale 160ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.2,0,0,1);} .ds-index {position:absolute;top:8px;left:10px;font-size:10px;letter-spacing:.04em;font-variant-numeric:tabular-nums;} .ds-art {display:grid;place-items:center;width:88px;height:88px;font-size:10px;} .ds-cell-types {font-size:12px;} .ds-cell:hover,.ds-cell:focus-visible {background:var(--screen-hover,rgb(225 253 255 / .2));} .ds-cell:focus-visible {outline:2px solid var(--screen-ink,#063e51);outline-offset:-4px;} .ds-cell:active {scale:.96;} @media(prefers-reduced-motion:reduce){.ds-cell{transition:none;}}"
+      "html": "<a class=\"ds-cell\" href=\"#bulbasaur\"><span class=\"ds-index\">#0001</span><span class=\"ds-art\" aria-hidden=\"true\">Artwork preview</span><span>Bulbasaur</span><span class=\"ds-cell-types\"><span class=\"ds-type\" style=\"--type-id:12\">Grass</span><span class=\"ds-type\" style=\"--type-id:4\">Poison</span></span></a>",
+      "css": ".ds-cell {font-family:\"Pixelify Sans\",sans-serif;position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;min-height:164px;width:180px;padding:12px;border:1px solid var(--screen-rule,rgb(225 253 255 / .52));background:var(--screen-panel,rgb(6 132 174 / .2));color:var(--screen-ink,#063e51);font-size:16px;text-align:center;text-decoration:none;transition:scale 160ms cubic-bezier(.2,0,0,1),background-color 160ms cubic-bezier(.2,0,0,1);} .ds-index {position:absolute;top:8px;left:10px;font-size:10px;letter-spacing:.04em;font-variant-numeric:tabular-nums;} .ds-art {display:grid;place-items:center;width:88px;height:88px;font-size:10px;} .ds-cell-types {display:flex;flex-wrap:wrap;justify-content:center;gap:2px;} .ds-type {font-family:\"Pixelify Sans\",sans-serif;display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;border-radius:4px;background:rgb(231 252 255 / .5);padding:1px 2px;min-height:20px;color:#14384a;font-size:14px;font-weight:500;line-height:1.15;text-shadow:none;} .ds-type::before {content:\"\";flex-shrink:0;border-radius:3px;background:url(\"/type-icons.svg\") 0 calc((1 - var(--type-id)) * 1em) / 1em auto no-repeat;width:1em;height:1em;} .ds-cell:hover,.ds-cell:focus-visible {background:var(--screen-hover,rgb(225 253 255 / .2));} .ds-cell:focus-visible {outline:2px solid var(--screen-ink,#063e51);outline-offset:-4px;} .ds-cell:active {scale:.96;} @media(prefers-reduced-motion:reduce){.ds-cell{transition:none;}}"
     },
     {
       "name": "Filter option",
@@ -760,12 +805,28 @@
       "css": ".ds-cry {font-family:\"Pixelify Sans\",sans-serif;display:flex;align-items:center;gap:10px;border:1px solid var(--screen-outline,rgb(6 62 81 / .5));border-radius:2px;background:var(--screen-panel,rgb(225 253 255 / .12));padding:8px 12px;min-height:44px;color:var(--screen-ink,#063e51);font-size:14px;cursor:pointer;} .ds-meter {margin-left:4px;letter-spacing:2px;} .ds-cry:hover {background:var(--screen-hover,rgb(225 253 255 / .28));} .ds-cry:focus-visible {outline:2px solid var(--screen-ink,#063e51);outline-offset:3px;}"
     },
     {
+      "name": "Type label",
+      "kind": "chip",
+      "refersTo": "type-label",
+      "description": "Overview labels use a decorative type icon and dark text on a pale translucent frame. Use 14px on desktop and 13px on mobile. Tighten padding and icon spacing for the narrowest two-column grid.",
+      "html": "<span class=\"ds-type\" style=\"--type-id:12\">Grass</span>",
+      "css": ".ds-type {font-family:\"Pixelify Sans\",sans-serif;display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;border-radius:4px;background:rgb(231 252 255 / .5);padding:1px 2px;min-height:20px;color:#14384a;font-size:14px;font-weight:500;line-height:1.15;text-shadow:none;} .ds-type::before {content:\"\";flex-shrink:0;border-radius:3px;background:url(\"/type-icons.svg\") 0 calc((1 - var(--type-id)) * 1em) / 1em auto no-repeat;width:1em;height:1em;}"
+    },
+    {
+      "name": "Detail type label",
+      "kind": "chip",
+      "refersTo": "type-label-detail",
+      "description": "The detail record keeps the icon and uses uppercase white text on navy at 16px.",
+      "html": "<span class=\"ds-type-detail\" style=\"--type-id:12\">Grass</span>",
+      "css": ".ds-type-detail {font-family:\"Pixelify Sans\",sans-serif;display:inline-flex;align-items:center;gap:.25em;border:1px solid transparent;border-radius:4px;background:#263451;padding:.125em .25em;color:white;font-size:16px;font-weight:500;line-height:1.15;text-shadow:none;text-transform:uppercase;} .ds-type-detail::before {content:\"\";flex-shrink:0;border-radius:3px;background:url(\"/type-icons.svg\") 0 calc((1 - var(--type-id)) * 1em) / 1em auto no-repeat;width:1em;height:1em;}"
+    },
+    {
       "name": "Clear type label",
       "kind": "chip",
       "refersTo": "type-label-clear",
-      "description": "Text alternative shown in enhanced contrast. Normal mode uses the existing type badge bitmap.",
-      "html": "<span class=\"ds-type\">Grass</span>",
-      "css": ".ds-type {font-family:\"Pixelify Sans\",sans-serif;display:inline-block;border:1px solid #315f70;border-radius:4px;background:#d6f1f7;color:#042a3a;padding:2px 6px;font-size:14px;font-weight:600;line-height:1.25;}"
+      "description": "Enhanced contrast uses the original capitalization on a pale outlined panel without a type icon. Use 14px on all cards and 16px on detail records.",
+      "html": "<span class=\"ds-type-clear\">Grass</span>",
+      "css": ".ds-type-clear {font-family:\"Pixelify Sans\",sans-serif;display:inline-flex;border:1px solid #315f70;border-radius:4px;background:#d6f1f7;color:#042a3a;padding:2px 6px;font-size:14px;font-weight:600;line-height:1.25;}"
     }
   ],
   "narrative": {
@@ -808,7 +869,7 @@
       "Don't add glass cards, floating panel shadows, or overview sprite pedestals.",
       "Don't use hardware red as another screen action color.",
       "Don't turn the decorative cry meter into a claim of real waveform analysis.",
-      "Don't hide meaningful type information behind color or an image alone in enhanced contrast.",
+      "Don't rely on color or images alone to identify a Pokémon's types.",
       "Don't replace the approved font or detail bounce during generic cleanup.",
       "Don't treat this style guide or a consistency audit as proof of full WCAG conformance."
     ]

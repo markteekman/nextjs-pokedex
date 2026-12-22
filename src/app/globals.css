@@ -1571,8 +1571,44 @@ body {
 
 /* --- Type labels and enhanced contrast overrides --- */
 
-.pokemon-type-label {
-  display: none;
+.pokeslot-types {
+  font-size: 0.875rem;
+}
+
+.pokemon-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background-color: rgb(231 252 255 / 0.5);
+  padding: 0.0625rem 0.125rem;
+  min-block-size: 1.25rem;
+  color: #14384a;
+  font-weight: 500;
+  line-height: 1.15;
+  text-shadow: none;
+}
+
+.pokemon-type-badge::before {
+  flex-shrink: 0;
+  border-radius: 0.1875rem;
+  background-image: url("/type-icons.svg");
+  /* Normal (ID 1) starts at the top. Each subsequent icon sits 1em lower. */
+  background-position: 0 calc((1 - var(--type-id)) * 1em);
+  background-size: 1em auto;
+  background-repeat: no-repeat;
+  inline-size: 1em;
+  block-size: 1em;
+  content: "";
+}
+
+.pokemon-detail-types .pokemon-type-badge {
+  gap: 0.25em;
+  background-color: #263451;
+  padding: 0.125em 0.25em;
+  color: white;
+  text-transform: uppercase;
 }
 
 /* A clearer LCD palette: keep the blue display while removing visual noise. */
@@ -1599,26 +1635,22 @@ body {
   border: 2px solid var(--screen-rule);
 }
 
-.pokedex-screen[data-contrast="enhanced"] .pokemon-type-badge {
-  opacity: 1;
+.pokedex-screen[data-contrast="enhanced"] .pokeslot-types {
+  font-size: 0.875rem;
 }
 
 .pokedex-screen[data-contrast="enhanced"] .pokemon-type-badge {
   border-color: var(--screen-rule);
   background-color: var(--screen-panel);
-  color: var(--screen-ink);
-}
-
-.pokedex-screen[data-contrast="enhanced"] .pokemon-type-badge img {
-  display: none;
-}
-
-.pokedex-screen[data-contrast="enhanced"] .pokemon-type-label {
-  display: block;
   padding: 0.125rem 0.375rem;
+  color: var(--screen-ink);
   font-weight: 600;
-  font-size: 0.875rem;
   line-height: 1.25;
+  text-transform: none;
+}
+
+.pokedex-screen[data-contrast="enhanced"] .pokemon-type-badge::before {
+  content: none;
 }
 
 .pokedex-screen[data-contrast="enhanced"] .pokemon-detail-specimen::before {
@@ -1807,6 +1839,18 @@ body {
   .pokeslot > p {
     font-weight: 500;
     line-height: 1.15;
+  }
+
+  .pokeslot-types {
+    font-size: 0.8125rem;
+  }
+}
+
+/* Keep the icons and text full size in the narrowest two-column grid. */
+@container catalog (17.5rem <= inline-size < 18.5rem) {
+  .pokemon-type-badge {
+    gap: 0.125rem;
+    padding-inline: 0.0625rem;
   }
 }
 

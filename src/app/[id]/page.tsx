@@ -110,7 +110,7 @@ export default async function PokemonDetailPage({ params }: Props) {
           <ul className="pokemon-detail-types" aria-label="Types">
             {pokemon.types.map((pokemonType) => (
               <li key={pokemonType.id}>
-                <PokemonTypeBadge type={pokemonType} isDetail />
+                <PokemonTypeBadge type={pokemonType} />
               </li>
             ))}
           </ul>
