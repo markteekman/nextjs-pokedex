@@ -2,6 +2,8 @@ import Image from "next/image";
 import { type ReactNode, useCallback, useState } from "react";
 
 const PLACEHOLDER_DELAY_MS = 120;
+// The catalog switches to rows below 17.5rem, plus 5.75rem for the case and screen.
+const ARTWORK_SIZES = "(width < 23.25rem) 4.375rem, 88px";
 
 type Props = {
   src: string | null;
@@ -38,7 +40,7 @@ export default function PokeSprite({ src, eager }: Props): ReactNode {
           alt=""
           width={88}
           height={88}
-          sizes="88px"
+          sizes={ARTWORK_SIZES}
           loading={eager ? "eager" : "lazy"}
           // Handle each native event, including a change of srcset candidate.
           onLoadCapture={() => setShowPlaceholder(false)}

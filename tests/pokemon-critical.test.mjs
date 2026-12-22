@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { ApolloClient, gql, HttpLink, InMemoryCache } from "@apollo/client";
 import { CombinedGraphQLErrors, ServerError } from "@apollo/client/errors";
+import imageCache from "../netlify/edge-functions/image-cache.ts";
+import nextConfig from "../next.config.ts";
 import { createCachedPokemonRequest } from "../src/lib/pokemon-cache.ts";
 import {
   getPokemonFilterHref,
@@ -68,6 +70,45 @@ test("filters discard unknown values and share one canonical URL/cache key", () 
   assert.equal(getPokemonFilterHref(filters), `/?${key}`);
   assert.deepEqual(parsePokemonFilters(new URLSearchParams(key)), filters);
   assert.equal(getPokemonFilterHref(parsePokemonFilters({})), "/");
+});
+
+test("Netlify matches the Next.js cache lifetime only for successful or revalidated artwork", async () => {
+  const url = new URL("https://example.invalid/_next/image");
+  url.searchParams.set(
+    "url",
+    "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/other/official-artwork/1.png",
+  );
+  const artwork = new Request(url);
+  const ttl = nextConfig.images.minimumCacheTTL;
+  assert.equal(ttl, 7 * 24 * 60 * 60);
+  for (const [status, type, cacheable] of [
+    [200, "image/webp", true],
+    [304, "", true],
+    [200, "text/html", false],
+    [404, "image/png", false],
+    [503, "text/plain", false],
+  ]) {
+    const response = await imageCache(artwork, {
+      async next(options) {
+        assert.equal(options.sendConditionalRequest, true);
+        return new Response(null, {
+          status,
+          headers: { "Content-Type": type, "Cache-Control": "max-age=300" },
+        });
+      },
+    });
+    assert.equal(response.status, status);
+    assert.equal(
+      response.headers.get("Cache-Control"),
+      cacheable ? `public, max-age=${ttl}, must-revalidate` : "max-age=300",
+    );
+  }
+
+  url.searchParams.set("url", "/footprint-assets/1.png");
+  assert.equal(
+    await imageCache(new Request(url), { next: assert.fail }),
+    undefined,
+  );
 });
 
 test("successful cache results are reused without mixing Pokémon IDs", async (t) => {
