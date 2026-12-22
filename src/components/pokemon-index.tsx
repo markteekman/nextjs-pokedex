@@ -17,6 +17,9 @@ import {
 } from "./pokemon-overview-provider";
 import { PokeSlot } from "./pokeslot";
 
+// Two full rows on desktop, three on the compact grid.
+const EAGER_ARTWORK_COUNT = 6;
+
 export default function PokemonIndex({
   initialPage,
   filters,
@@ -186,13 +189,14 @@ export default function PokemonIndex({
         className="pokedex-grid grid grid-cols-2 lg:grid-cols-3"
         aria-busy={isLoading}
       >
-        {page.pokemons.map((pokemon) => (
+        {page.pokemons.map((pokemon, index) => (
           <PokeSlot
             key={pokemon.id}
             id={pokemon.id}
             name={pokemon.name}
             types={pokemon.types}
             src={pokemon.spriteUrl}
+            eager={index < EAGER_ARTWORK_COUNT}
             onNavigate={() => rememberPosition(pokemon.id)}
           />
         ))}

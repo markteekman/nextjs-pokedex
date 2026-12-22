@@ -256,6 +256,10 @@ The index header aligns its uppercase title and optional count along a thin bott
 
 On mobile, reserve a separate line for the 0.75rem index above the artwork. Use 0.375rem inline padding to fit paired badges. Narrow list rows are at least 5.375rem tall, with artwork up to 4.375rem wide beside the number, name and types. Keep the number in the link's accessible name in every layout.
 
+Reserve a square for the artwork and load the first six overview images eagerly. Later entries use native lazy loading. Show available artwork immediately. When an image is still pending after 120ms, fade in a static Poké Ball outline over 80ms. Crossfade to the artwork over 160ms as it arrives. Keep the outline for missing artwork. App and system reduced motion skip both fades.
+
+Keep the number, name, types and link usable throughout. The outline is decorative, with no separate loading announcement for each card.
+
 ### Type labels
 
 Render each type name once as text beside a decorative 1em icon. The [local sprite](public/type-icons.svg) contains all 18 icons in PokéAPI type ID order, starting with Normal. Keep the text readable while the icons load.

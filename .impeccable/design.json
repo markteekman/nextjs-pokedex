@@ -698,6 +698,11 @@
         "purpose": "Overview sprite lifts 4px."
       },
       {
+        "name": "sprite-loading",
+        "value": "160ms ease-out",
+        "purpose": "After 120ms, fade in a static Poké Ball outline over 80ms. Crossfade to the artwork when it arrives. Skip both fades for reduced motion and show cached artwork immediately."
+      },
+      {
         "name": "detail-bounce",
         "value": "700ms cubic-bezier(0.2, 0, 0, 1)",
         "purpose": "User-confirmed two hops, 12px then 5px, once after artwork is ready; skip for reduced motion."

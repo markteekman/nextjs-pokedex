@@ -10,6 +10,7 @@ type Props = {
   name: string;
   types: PokemonType[];
   src: string | null;
+  eager: boolean;
   onNavigate?: () => void;
 };
 
@@ -18,6 +19,7 @@ export function PokeSlot({
   name,
   types,
   src,
+  eager,
   onNavigate,
 }: Props): ReactNode {
   return (
@@ -29,7 +31,7 @@ export function PokeSlot({
         className="pokeslot relative flex flex-col items-center gap-2 p-3 text-center"
       >
         <span className="pokeslot-number">{formatDexNumber(id)}</span>
-        {src && <PokeSprite src={src} />}
+        <PokeSprite key={src} src={src} eager={eager} />
         <p className="leading-none">{name}</p>
         <span className="pokeslot-types flex flex-wrap justify-center gap-0.5">
           {types.map((pokemonType) => (
