@@ -5,10 +5,10 @@
 A retro-inspired Pokédex for exploring the first 649 Pokémon, built as a hobby project to learn Next.js, TypeScript, GraphQL, and Apollo. It combines a familiar red Pokédex design with a responsive interface, playful CSS animations, and attention to accessibility, using Tailwind CSS and React Aria.
 
 - Browse Pokémon from generations I–V, loading more entries as you go.
-- Find Pokémon with fuzzy name search or filter by generation and type.
+- Search by name or Pokédex number, get suggestions for typos, or filter by generation and type.
 - Explore artwork, types, descriptions, measurements, regions, and footprints where available.
 - Play Pokémon cries with an animated audio visualizer.
-- Return to your filtered results with your position preserved.
+- Share a search by URL and return to your place in search or filtered results.
 - Navigate with a keyboard and receive screen-reader status updates.
 - Adjust contrast, reduce motion, and disable cry autoplay in Settings.
 

@@ -278,7 +278,9 @@ The decorative header vents use three 6px recessed circles. On compact viewports
 
 ### Search and results
 
-The 52px-minimum dark inset field contains a search icon, a 16px input, and a 44px clear button. Its focused bezel has a 2px dark outline offset 3px. Pale results below use one bordered container, divided rows at least 50px high, uppercase names left, and tabular index numbers right. Hover/keyboard focus reverses to dark blue and pale text with a visible marker. Keep the existing React Aria autocomplete keyboard model, empty-state guidance, and result status.
+The 52px-minimum dark inset field contains a search icon, a 16px input, and a 44px clear button. Its focused bezel has a 2px dark outline offset 3px. Accept names and National Pokédex numbers. Show the total in the header until typing starts, then show the match or suggestion count. Update results immediately and announce the count after a short typing pause.
+
+Pale results use one bordered container, divided rows at least 50px high, uppercase names left, and tabular index numbers right. Underline matching characters in the row's current color. Use fuzzy suggestions only when direct matches are unavailable. Hover and keyboard focus reverse to dark blue and pale text with a visible marker. Keep the React Aria autocomplete keyboard model and empty-state guidance. Back to search restores the query, scroll position, and active row. Keep the row marked on touch screens without opening the keyboard.
 
 ### Filter options
 

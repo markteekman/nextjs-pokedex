@@ -5,7 +5,7 @@ import { getPokemonSearchCatalog } from "@/lib/pokemon-data";
 
 export const metadata = createPageMetadata(
   "Search Pokémon",
-  "Search 649 Pokémon by name and open their Pokédex entries, artwork, types, and descriptions.",
+  "Search 649 Pokémon by name or National Pokédex number and explore their artwork, types, and descriptions.",
   "/search",
 );
 

@@ -885,7 +885,11 @@ body {
   border-block-end: 0;
 }
 
-.pokemon-search-result:is([data-focused], [data-hovered]) {
+.pokemon-search-result:is([data-focused], [data-hovered]),
+.pokemon-search-results:not(:has([data-focused], [data-hovered]))
+  .pokemon-search-result[data-returned] {
+  --search-marker: visible;
+
   outline: none;
   background-color: var(--search-field);
   color: var(--search-light);
@@ -894,13 +898,17 @@ body {
 
 .pokemon-search-selection {
   position: absolute;
-  visibility: hidden;
+  visibility: var(--search-marker, hidden);
   inset-inline-start: 0.375rem;
 }
 
-.pokemon-search-result:is([data-focused], [data-hovered])
-  .pokemon-search-selection {
-  visibility: visible;
+.pokemon-search-match {
+  background-color: transparent;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
 }
 
 .pokemon-search-name {
@@ -922,13 +930,6 @@ body {
 
 .pokemon-search-hint {
   margin-block-start: 1rem;
-  font-size: 0.875rem;
-}
-
-.pokemon-search-status {
-  flex-shrink: 0;
-  margin-block-start: 0.5rem;
-  min-block-size: 1.5em;
   font-size: 0.875rem;
 }
 
