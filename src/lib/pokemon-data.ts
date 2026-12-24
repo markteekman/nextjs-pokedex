@@ -80,12 +80,17 @@ interface PokemonDetailSpecies extends PokemonSpecies<PokemonDetailForm> {
 }
 
 const POKEMON_PAGE_SIZE = 36;
+export const lastPokemonId =
+  process.env.POKEAPI_DATA_SOURCE === "mock"
+    ? (MOCK_POKEMON.at(-1)?.id ?? 0)
+    : POKEMON_MAX_ID;
 
 const GET_POKEMON = gql`
   query GetPokemon(
     $where: pokemonspecies_bool_exp!
     $catalogWhere: pokemonspecies_bool_exp!
     $limit: Int!
+    $includeMatchIds: Boolean!
   ) {
     pokemon: pokemonspecies(
       limit: $limit
@@ -110,9 +115,15 @@ const GET_POKEMON = gql`
         }
       }
     }
-    catalog: pokemonspecies_aggregate(where: $catalogWhere) {
+    catalog: pokemonspecies_aggregate(
+      where: $catalogWhere
+      order_by: { id: asc }
+    ) {
       aggregate {
         count
+      }
+      nodes @include(if: $includeMatchIds) {
+        id
       }
     }
   }
@@ -227,7 +238,7 @@ async function requestPokemonList(
   const result = await requestPokemon(() =>
     client.query<{
       pokemon: PokemonSpecies<PokemonListForm>[];
-      catalog: { aggregate: { count: number } };
+      catalog: { aggregate: { count: number }; nodes?: { id: number }[] };
     }>({
       query: GET_POKEMON,
       variables: {
@@ -236,6 +247,8 @@ async function requestPokemonList(
           id: { ...catalogWhere.id, _gt: afterId },
         },
         catalogWhere,
+        // The first filtered page supplies the order, never extra card data.
+        includeMatchIds: afterId === 0 && filterKey !== "",
         // A look-ahead entry tells us whether a sparse filtered page has more.
         limit: Math.min(POKEMON_PAGE_SIZE + 1, POKEMON_MAX_ID - afterId),
       },
@@ -260,6 +273,7 @@ async function requestPokemonList(
     data: {
       pokemons,
       total: result.data.catalog.aggregate.count,
+      matchIds: result.data.catalog.nodes?.map(({ id }) => id),
       nextCursor: hasMore && lastId ? lastId : null,
     },
   };
@@ -373,6 +387,8 @@ export async function getPokemon(
       data: {
         pokemons,
         total: catalog.length,
+        matchIds:
+          afterId === 0 && filterKey ? catalog.map(({ id }) => id) : undefined,
         nextCursor:
           lastId && catalog.some(({ id }) => id > lastId) ? lastId : null,
       },
@@ -400,9 +416,24 @@ export async function getSinglePokemon(
   id: number,
 ): Promise<PokemonResult<PokemonDetail | null>> {
   if (process.env.POKEAPI_DATA_SOURCE === "mock") {
+    if (id === MOCK_POKEMON_DETAIL.id) {
+      return { status: "success", data: MOCK_POKEMON_DETAIL };
+    }
+
+    const pokemon = MOCK_POKEMON.find((item) => item.id === id);
+    if (!pokemon) return { status: "success", data: null };
+
     return {
       status: "success",
-      data: id === MOCK_POKEMON_DETAIL.id ? MOCK_POKEMON_DETAIL : null,
+      data: {
+        ...pokemon,
+        cryUrl: null,
+        height: null,
+        weight: null,
+        region: "kanto",
+        flavorText: null,
+        genus: null,
+      },
     };
   }
   return cachedPokemonDetail(id);

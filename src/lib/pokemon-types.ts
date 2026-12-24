@@ -46,6 +46,8 @@ export interface PokemonListPage {
   pokemons: PokemonListItem[];
   nextCursor: number | null;
   total: number;
+  /** Ordered IDs for browsing beyond the cards loaded in a filtered grid. */
+  matchIds?: number[];
 }
 
 /**

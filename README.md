@@ -6,6 +6,7 @@ A retro-inspired Pokédex for exploring the first 649 Pokémon, built as a hobby
 
 - Browse Pokémon from generations I–V, loading more entries as you go.
 - Search by name or Pokédex number, get suggestions for typos, or filter by generation and type.
+- Step through Pokémon in National Pokédex order or follow your search and filtered results.
 - Explore artwork, types, descriptions, measurements, regions, and footprints where available.
 - Play Pokémon cries with an animated audio visualizer.
 - Share a search by URL and return to your place in search or filtered results.

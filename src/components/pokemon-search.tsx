@@ -156,6 +156,8 @@ export default function PokemonSearch({
                         saveSearchPosition({
                           query: deferredValue,
                           id: pokemon.id,
+                          items,
+                          suggested,
                           scrollTop: listRef.current?.scrollTop ?? 0,
                         });
                       }}

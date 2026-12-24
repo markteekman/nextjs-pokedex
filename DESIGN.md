@@ -292,6 +292,10 @@ Rows belong to one pale ruled panel, with a 44px-minimum label hit area and supp
 
 ### Detail record, footprint, and cry
 
+Two 44px chevron links frame the National Pokédex number. Use pale screen panels with dark ink and reverse the colors on hover or keyboard focus. Keep a disabled arrow in place at either end and omit both arrows for a single match. Below 19.5rem of available width, spread the arrows across the screen and put the return link on the next row beside the result position.
+
+Follow the order of the search results, suggestions or filtered grid that opened the record. Other visits follow National Pokédex order. Back restores the originally selected row and scroll position. When stepping, keep the controls in place and bring the new record in from the corresponding side over 160ms, moving 0.5rem. Both reduced-motion settings skip this transition.
+
 The specimen sits on a flat circular registration target beside its identity, types, and ruled facts. The entry description spans below. The footprint has a 44px stamp with a pixelated image; show honest “No footprint” text for absent/transparent assets. Keep its styles under `.pokemon-detail-footprint*` in the shared stylesheet.
 
 The cry player uses a labeled 44px-minimum button, a meter, and progress feedback. It offers manual replay, a readable loading/error state, and one attempted autoplay per entry when allowed. Its bars visualize AudioContext frequency data when the audio graph is available; they are decorative to assistive technology and are not a time-domain waveform or calibrated sound-level reading.

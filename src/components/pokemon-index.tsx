@@ -10,11 +10,9 @@ import {
   hasPokemonFilters,
   type PokemonFilters,
 } from "@/lib/pokemon-filters";
+import type { OverviewSnapshot } from "@/lib/pokemon-navigation";
 import type { PokemonListPage } from "@/lib/pokemon-types";
-import {
-  type OverviewSnapshot,
-  usePokemonOverview,
-} from "./pokemon-overview-provider";
+import { usePokemonOverview } from "./pokemon-overview-provider";
 import { PokeSlot } from "./pokeslot";
 
 // Two full rows on desktop, three on the compact grid.
@@ -82,6 +80,8 @@ export default function PokemonIndex({
   }, [page.pokemons.length]);
 
   function rememberPosition(id: number) {
+    // A pending “Load more” mustn't overwrite the row we're returning to.
+    requestRef.current?.abort();
     saveSnapshot({
       filterKey,
       page,
@@ -119,6 +119,7 @@ export default function PokemonIndex({
 
       const updated: PokemonListPage = {
         ...batch,
+        matchIds: page.matchIds,
         pokemons: [...page.pokemons, ...batch.pokemons],
       };
       if (document.activeElement === buttonRef.current) {

@@ -1,13 +1,9 @@
-import { PokemonDetailBackLink } from "@/components/pokemon-detail-back-link";
-import { ScreenLoader } from "@/components/screen-loader";
+import { PokemonDetailHeader } from "@/components/pokemon-detail-header";
 
 export default function Loading() {
   return (
     <div className="pokemon-detail pokemon-detail-loading">
-      <div className="pokemon-detail-header">
-        <ScreenLoader message="Loading Pokémon entry…" />
-        <PokemonDetailBackLink />
-      </div>
+      <PokemonDetailHeader />
 
       <div aria-hidden="true">
         <div className="pokemon-detail-record">

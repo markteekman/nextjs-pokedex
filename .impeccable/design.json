@@ -727,6 +727,10 @@
         "value": "64rem"
       },
       {
+        "name": "detail-navigation-stack",
+        "value": "19.5rem"
+      },
+      {
         "name": "detail-stack-container",
         "value": "340px"
       },
@@ -816,6 +820,14 @@
       "description": "Overview labels use a decorative type icon and dark text on a pale translucent frame. Use 14px on desktop and 13px on mobile. Tighten padding and icon spacing for the narrowest two-column grid.",
       "html": "<span class=\"ds-type\" style=\"--type-id:12\">Grass</span>",
       "css": ".ds-type {font-family:\"Pixelify Sans\",sans-serif;display:inline-flex;align-items:center;gap:3px;border:1px solid transparent;border-radius:4px;background:rgb(231 252 255 / .5);padding:1px 2px;min-height:20px;color:#14384a;font-size:14px;font-weight:500;line-height:1.15;text-shadow:none;} .ds-type::before {content:\"\";flex-shrink:0;border-radius:3px;background:url(\"/type-icons.svg\") 0 calc((1 - var(--type-id)) * 1em) / 1em auto no-repeat;width:1em;height:1em;}"
+    },
+    {
+      "name": "Detail navigation",
+      "kind": "nav",
+      "refersTo": "button-secondary",
+      "description": "Two 44px links flank the number. Follow search, filtered or National Pokédex order. Keep the end arrows in place when disabled. Hide both for one result. New records move 0.5rem over 160ms unless reduced motion is enabled.",
+      "html": "<nav class=\"ds-entries\" aria-label=\"Pokémon entries\"><a href=\"/29\" aria-label=\"Previous Pokémon, Nidoran♀, #0029\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"m15 6-6 6 6 6\"/></svg></a><span>#0030</span><a href=\"/32\" aria-label=\"Next Pokémon, Nidoran♂, #0032\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" aria-hidden=\"true\"><path d=\"m9 6 6 6-6 6\"/></svg></a></nav>",
+      "css": ".ds-entries {display:flex;align-items:center;gap:6px;color:var(--screen-ink,#021820);font:18px \"Pixelify Sans\",sans-serif;font-variant-numeric:tabular-nums;} .ds-entries span {min-width:3.25em;text-align:center;} .ds-entries a {box-sizing:border-box;display:grid;place-items:center;min-width:44px;min-height:44px;background:var(--screen-panel,rgb(225 253 255 / .32));color:inherit;border:1px solid var(--screen-outline,rgb(6 62 81 / .5));border-radius:4px;} .ds-entries svg {fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;} .ds-entries a:is(:hover,:focus-visible) {background:var(--screen-field,#0b536c);color:var(--screen-on-field,#e1fdff);} .ds-entries a:focus-visible {outline:2px solid var(--screen-ink,#021820);outline-offset:3px;}"
     },
     {
       "name": "Detail type label",

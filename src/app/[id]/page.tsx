@@ -3,11 +3,11 @@ import { notFound } from "next/navigation";
 import { cache } from "react";
 import PokeCry from "@/components/pokecry";
 import { PokedexError } from "@/components/pokedex-error";
-import { PokemonDetailBackLink } from "@/components/pokemon-detail-back-link";
+import { PokemonDetailHeader } from "@/components/pokemon-detail-header";
 import PokemonDetailSprite from "@/components/pokemon-detail-sprite";
 import PokemonTypeBadge from "@/components/pokemon-type-badge";
 import { createPageMetadata } from "@/lib/page-metadata";
-import { getSinglePokemon } from "@/lib/pokemon-data";
+import { getSinglePokemon, lastPokemonId } from "@/lib/pokemon-data";
 import { getPokemonFootprintUrl } from "@/lib/pokemon-footprints";
 import { parsePokemonId } from "@/lib/pokemon-id";
 import formatDexNumber from "@/utilities/format-dex-number";
@@ -81,13 +81,7 @@ export default async function PokemonDetailPage({ params }: Props) {
 
   return (
     <article className="pokemon-detail">
-      <div className="pokemon-detail-header">
-        <p className="pokemon-detail-number">
-          <span className="sr-only">National Pokédex entry </span>
-          {formatDexNumber(pokemon.id)}
-        </p>
-        <PokemonDetailBackLink />
-      </div>
+      <PokemonDetailHeader id={pokemon.id} lastId={lastPokemonId} />
 
       <div className="pokemon-detail-record">
         <div className="pokemon-detail-specimen">
