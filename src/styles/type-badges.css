@@ -1,0 +1,41 @@
+/* --- Type labels --- */
+
+.pokeslot-types {
+  font-size: 0.875rem;
+}
+
+.pokemon-type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.1875rem;
+  border: 1px solid transparent;
+  border-radius: 0.25rem;
+  background-color: rgb(231 252 255 / 0.5);
+  padding: 0.0625rem 0.125rem;
+  min-block-size: 1.25rem;
+  color: #14384a;
+  font-weight: 500;
+  line-height: 1.15;
+  text-shadow: none;
+}
+
+.pokemon-type-badge::before {
+  flex-shrink: 0;
+  border-radius: 0.1875rem;
+  background-image: url("/type-icons.svg");
+  /* Normal (ID 1) starts at the top. Each subsequent icon sits 1em lower. */
+  background-position: 0 calc((1 - var(--type-id)) * 1em);
+  background-size: 1em auto;
+  background-repeat: no-repeat;
+  inline-size: 1em;
+  block-size: 1em;
+  content: "";
+}
+
+.pokemon-detail-types .pokemon-type-badge {
+  gap: 0.25em;
+  background-color: #263451;
+  padding: 0.125em 0.25em;
+  color: white;
+  text-transform: uppercase;
+}

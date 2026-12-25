@@ -1,0 +1,101 @@
+/* --- About page --- */
+
+.pokemon-about {
+  font-size: 0.875rem;
+  line-height: 1.65;
+}
+
+.pokemon-about-intro {
+  margin-block-end: 1.25rem;
+  max-inline-size: 60ch;
+  font-size: 1rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+
+.pokemon-about-section {
+  border-block-start: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  padding-block: 1rem;
+}
+
+.pokemon-about-section h2 {
+  margin-block-end: 0.625rem;
+  font-size: 0.875rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pokemon-about-section p,
+.pokemon-about-footer p {
+  max-inline-size: 65ch;
+  text-wrap: pretty;
+}
+
+.pokemon-about p + p {
+  margin-block-start: 0.75rem;
+}
+
+.pokemon-about-stack {
+  container-type: inline-size;
+  border: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  border-radius: 0.25rem;
+  background-color: var(--screen-panel, rgb(225 253 255 / 0.16));
+}
+
+.pokemon-about-stack > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 0.65fr) minmax(0, 1.35fr);
+  gap: 0.25rem 0.875rem;
+  border-block-end: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  padding: 0.625rem 0.875rem;
+}
+
+@container (max-width: 24rem) {
+  .pokemon-about-stack > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.pokemon-about-stack > div:last-child {
+  border-block-end: 0;
+}
+
+.pokemon-about-stack dt {
+  font-weight: 600;
+}
+
+.pokemon-about-stack :is(dt, dd) {
+  overflow-wrap: anywhere;
+}
+
+.pokemon-about-principles {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 0.75rem;
+  padding-inline-start: 1.125rem;
+  list-style-type: disc;
+}
+
+.pokemon-about a {
+  border-radius: 0.125rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.pokemon-about a:hover {
+  background-color: var(--screen-hover, rgb(225 253 255 / 0.3));
+}
+
+.pokemon-about a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pokemon-about-footer {
+  border-block-start: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  padding-block-start: 1rem;
+}
+
+.pokemon-about-credit {
+  font-size: 0.875rem;
+}

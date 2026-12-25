@@ -1,0 +1,72 @@
+/* --- Theme tokens and document defaults --- */
+
+@theme {
+  --font-sans: var(--font-pixelify-sans);
+  --color-pokedex-case: #dc0a2d;
+  --color-pokedex-case-outer: #8e0c0a;
+  --color-pokedex-bezel: #f4efd7;
+  --color-pokedex-screen-rim: #35434a;
+  --color-pokedex-button-blue: #176bc6;
+  --color-pokedex-button-blue-edge: #0b3f86;
+  --color-pokedex-button-yellow: #f4be38;
+  --color-pokedex-button-yellow-edge: #b47616;
+  --color-pokedex-button-yellow-ink: #3a2b12;
+  --color-pokedex-screen: #9fc8df;
+  --color-pokedex-dot-blue: #0ebdd2;
+  --color-pokedex-dot-red: #f70a05;
+  --color-pokedex-dot-yellow: #fafb07;
+  --color-pokedex-dot-green: #67f50b;
+}
+
+body {
+  background: #171717;
+  color: white;
+}
+
+.dot-pattern {
+  position: fixed;
+  opacity: 0.2;
+  z-index: -10;
+
+  mask-image: radial-gradient(
+    ellipse at center,
+    black 0%,
+    black 50%,
+    transparent 100%
+  );
+  inset: 0;
+
+  background-image: radial-gradient(
+    circle at 1px 1px,
+    white 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  pointer-events: none;
+}
+
+/* --- Keyboard skip navigation --- */
+
+.skip-link {
+  position: fixed;
+  transform: translateY(calc(-100% - 2rem));
+  z-index: 50;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.25rem;
+  background-color: var(--color-pokedex-bezel);
+  padding: 0.75rem 1rem;
+  color: #063e51;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.pokedex-main:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}

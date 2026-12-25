@@ -1,0 +1,111 @@
+/* --- Settings page --- */
+
+.pokemon-settings-intro {
+  flex-shrink: 0;
+  margin-block-end: 1rem;
+  font-size: 0.875rem;
+}
+
+.pokemon-settings-list {
+  flex-shrink: 1;
+  border: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  border-radius: 0.25rem;
+  background-color: var(--screen-panel, rgb(225 253 255 / 0.16));
+  min-block-size: 8em;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--screen-outline, #09607a) transparent;
+  scrollbar-width: thin;
+}
+
+.pokemon-setting {
+  border-block-end: 1px solid var(--screen-rule, rgb(225 253 255 / 0.6));
+  padding-inline: 1rem;
+  padding-block: 0.75rem 1rem;
+}
+
+.pokemon-setting:last-child {
+  border-block-end: 0;
+}
+
+.pokemon-setting-switch {
+  display: flex;
+  position: relative;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  cursor: pointer;
+  border-radius: 0.125rem;
+  min-block-size: 44px;
+}
+
+.pokemon-setting-switch[data-focus-visible] {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pokemon-setting-switch[data-disabled] {
+  cursor: default;
+}
+
+.pokemon-setting-switch[data-disabled] .pokemon-setting-track {
+  opacity: 0.6;
+}
+
+.pokemon-setting-label {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.pokemon-setting-track {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1);
+  border: 1px solid var(--screen-outline, #09607a);
+  border-radius: 1rem;
+  background-color: var(--screen-switch-off, rgb(6 62 81 / 0.14));
+  padding: 3px;
+  inline-size: 52px;
+  block-size: 28px;
+}
+
+.pokemon-setting-thumb {
+  translate: 0 0;
+  transition: translate 160ms cubic-bezier(0.2, 0, 0, 1);
+  border-radius: 50%;
+  background-color: var(--screen-on-field, #e1fdff);
+  inline-size: 20px;
+  block-size: 20px;
+}
+
+.pokemon-setting-switch[data-selected] .pokemon-setting-track {
+  background-color: var(--screen-field, #0b536c);
+}
+
+.pokemon-setting-switch[data-selected] .pokemon-setting-thumb {
+  translate: 24px 0;
+}
+
+.pokemon-setting-switch:dir(rtl)[data-selected] .pokemon-setting-thumb {
+  translate: -24px 0;
+}
+
+.pokemon-settings[data-reduce-motion]
+  :is(.pokemon-setting-track, .pokemon-setting-thumb) {
+  transition: none;
+}
+
+.pokemon-setting-description {
+  max-inline-size: 60ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+}
+
+.pokemon-settings-note {
+  flex-shrink: 0;
+  margin-block-start: 0.75rem;
+  font-size: 0.875rem;
+}

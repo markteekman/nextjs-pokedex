@@ -1,0 +1,304 @@
+/* --- Device case and entrance animation --- */
+
+.pokedex {
+  --pokedex-wing-width: 6.25rem;
+
+  isolation: isolate;
+  padding-inline-end: var(--pokedex-wing-width);
+  inline-size: min(90vw, 900px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pokedex {
+    animation:
+      pokedex-entrance 0.7s cubic-bezier(0.2, 0, 0, 1),
+      pokedex-fade 0.7s linear;
+  }
+}
+
+/* The resting case stays visible even when scripts or animations are unavailable. */
+@keyframes pokedex-entrance {
+  0% {
+    transform: translateY(80px);
+  }
+  78% {
+    transform: translateY(-30px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+/* Split Motion's globally eased opacity curve at its 0.5-opacity point.
+   CSS eases each keyframe interval, so the equivalent stop is 37.68%, not 78%. */
+@keyframes pokedex-fade {
+  0% {
+    opacity: 0;
+    animation-timing-function: cubic-bezier(0.369874, 0, 0.224266, 0.622537);
+  }
+  37.679556% {
+    opacity: 0.5;
+    animation-timing-function: cubic-bezier(0.20405, 0.582231, 0.513538, 1);
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.pokedex::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  inset-inline-end: var(--pokedex-wing-width);
+  border-radius: inherit;
+  background-color: var(--color-pokedex-case);
+  pointer-events: none;
+  content: "";
+}
+
+.pokedex::after {
+  display: block;
+  position: absolute;
+  translate: 0 40px;
+  z-index: -1;
+  inset-block-end: 0;
+  inset-inline: 0;
+  inset-inline-end: var(--pokedex-wing-width);
+  background-color: var(--color-pokedex-case-outer);
+  block-size: 80px;
+  content: "";
+  @apply rounded-bl-4xl;
+  @apply rounded-br-4xl;
+}
+
+.pokedex > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- Case header, vents, and indicator lights --- */
+
+.top-shape {
+  clip-path: polygon(0 0, 100% 0, 100% 42%, 68% 42%, 50% 78%, 0 78%);
+}
+
+.top-shape--shadow {
+  translate: 0 2.5rem;
+}
+
+.pokedex-header-vents {
+  display: flex;
+  position: absolute;
+  align-items: center;
+  gap: 0.75rem;
+  inset-block-start: 3.25rem;
+  inset-inline-end: 3rem;
+  pointer-events: none;
+}
+
+.pokedex-header-vents > span {
+  box-shadow:
+    inset 0 2px 3px rgb(0 0 0 / 0.55),
+    0 1px 0 rgb(255 255 255 / 0.24);
+  border-radius: 50%;
+  background-color: var(--color-pokedex-case-outer);
+  inline-size: 6px;
+  block-size: 6px;
+}
+
+.pokedex-light--main {
+  --lens-color: #0ebdd2;
+
+  position: relative;
+  box-shadow:
+    inset 0 -8px 12px rgb(0 0 0 / 0.22),
+    inset 0 5px 8px rgb(255 255 255 / 0.36),
+    0 3px 0 rgb(0 0 0 / 0.38),
+    0 0 0 2px rgb(255 255 255 / 0.2),
+    0 0 18px rgb(14 189 210 / 0.45);
+  border: 0.55rem solid var(--color-pokedex-bezel);
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 34% 26%,
+      rgb(255 255 255 / 0.75) 0 9%,
+      transparent 10%
+    ),
+    radial-gradient(
+      circle at 42% 36%,
+      color-mix(in oklch, var(--lens-color), white 20%),
+      var(--lens-color) 58%,
+      color-mix(in oklch, var(--lens-color), black 18%) 100%
+    );
+  inline-size: 6.25rem;
+  block-size: 6.25rem;
+}
+
+.pokedex-led {
+  --led-color: white;
+
+  position: relative;
+  box-shadow:
+    inset 0 -4px 5px rgb(0 0 0 / 0.35),
+    inset 0 3px 4px rgb(255 255 255 / 0.35),
+    0 2px 0 rgb(0 0 0 / 0.45),
+    0 0 8px color-mix(in oklch, var(--led-color), transparent 45%);
+  border: 3px solid black;
+  border-radius: 50%;
+  background:
+    radial-gradient(
+      circle at 35% 28%,
+      rgb(255 255 255 / 0.9) 0 10%,
+      transparent 11%
+    ),
+    radial-gradient(
+      circle at 45% 35%,
+      color-mix(in oklch, var(--led-color), white 25%),
+      var(--led-color) 58%,
+      color-mix(in oklch, var(--led-color), black 18%) 100%
+    );
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+}
+
+.pokedex-led--red {
+  --led-color: #f70a05;
+}
+
+.pokedex-led--yellow {
+  --led-color: #fafb07;
+}
+
+.pokedex-led--green {
+  --led-color: #67f50b;
+}
+
+.pokedex-light,
+.pokedex-led {
+  animation-delay: 500ms;
+  animation: pokedex-light-start 1700ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.pokedex-led--red {
+  animation-delay: 700ms;
+}
+
+.pokedex-led--yellow {
+  animation-delay: 800ms;
+}
+
+.pokedex-led--green {
+  animation-delay: 900ms;
+}
+
+@keyframes pokedex-light-start {
+  0% {
+    scale: 0.96;
+    filter: brightness(0.45) saturate(0.7);
+  }
+
+  45% {
+    scale: 1.04;
+    filter: brightness(1.35) saturate(1.15);
+  }
+
+  100% {
+    scale: 1;
+    filter: brightness(1) saturate(1);
+  }
+}
+
+/* --- Device navigation and main layout --- */
+
+.pokedex-navigation {
+  position: relative;
+  grid-row: 1;
+  grid-column: 1;
+  align-self: start;
+  justify-self: end;
+  margin-inline-end: calc(-1 * var(--pokedex-wing-width));
+  isolation: isolate;
+  padding: 2rem 1.125rem 2.5rem;
+  inline-size: var(--pokedex-wing-width);
+  min-inline-size: 0;
+}
+
+/* Only the wing's material is clipped; controls and focus rings stay clear. */
+.pokedex-navigation::before,
+.pokedex-navigation::after {
+  position: absolute;
+  clip-path: polygon(
+    0 0,
+    calc(100% - 1.25rem) 0,
+    100% 1.25rem,
+    100% 100%,
+    0 100%
+  );
+  inset: 0;
+  border-radius: 0 1.25rem 1.25rem 0;
+  pointer-events: none;
+  content: "";
+}
+
+.pokedex-navigation::before {
+  z-index: -1;
+  box-shadow:
+    inset 3px 0 5px rgb(0 0 0 / 0.16),
+    inset 0 2px 2px rgb(255 255 255 / 0.14);
+  background-color: var(--color-pokedex-case);
+}
+
+.pokedex-navigation::after {
+  translate: 0 10px;
+  z-index: -2;
+  background-color: var(--color-pokedex-case-outer);
+}
+
+.pokedex-main {
+  grid-row: 1;
+  grid-column: 1;
+  min-inline-size: 0;
+}
+
+.pokedex-nav-button {
+  --nav-button-face: var(--color-pokedex-button-blue);
+  --nav-button-edge: var(--color-pokedex-button-blue-edge);
+
+  translate: 0 0;
+  transition-duration: 160ms;
+  transition-property: translate, box-shadow, background-color, color;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  box-shadow:
+    inset 0 2px 2px rgb(255 255 255 / 0.18),
+    0 9px 0 var(--nav-button-edge),
+    0 14px 16px rgb(0 0 0 / 0.28),
+    0 0 0 2px rgb(255 255 255 / 0);
+  background: var(--nav-button-face);
+  color: white;
+}
+
+.pokedex-nav-button--settings {
+  --nav-button-face: var(--color-pokedex-button-yellow);
+  --nav-button-edge: var(--color-pokedex-button-yellow-edge);
+
+  color: var(--color-pokedex-button-yellow-ink);
+}
+
+.pokedex-nav-button:where(:hover, :focus-visible) {
+  translate: 0 3px;
+}
+
+.pokedex-nav-button:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+.pokedex-nav-button:active,
+.pokedex-nav-button[aria-current="page"] {
+  translate: 0 5px;
+  box-shadow:
+    inset 0 4px 7px rgb(0 0 0 / 0.32),
+    inset 0 -1px 2px rgb(255 255 255 / 0.12),
+    0 4px 0 var(--nav-button-edge),
+    0 4px 8px rgb(0 0 0 / 0.2);
+}

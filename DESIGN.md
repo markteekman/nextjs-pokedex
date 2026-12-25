@@ -184,7 +184,9 @@ The interface is expressive through its materials and Pixelify Sans typography. 
 - A quieter, solid blue alternative through enhanced contrast.
 - Brief, optional Pokémon motion and user-controlled sound.
 
-This is a scan of the approved implementation, not a redesign. The North Star name and playful, precise tone were confirmed by the user. Values come from [globals.css](src/app/globals.css), Tailwind utilities, and the components below. Frontmatter records observed values; it does not inject runtime CSS or create a second theme implementation. Update this document and its sidecar together when changing the system.
+This guide describes the approved implementation. The North Star name and playful, precise tone were confirmed by the user. Frontmatter records the values used by the stylesheets, Tailwind utilities and components. Update this document and its sidecar together when changing the system.
+
+[globals.css](src/app/globals.css) sets the import order for Tailwind and the [stylesheets](src/styles). [base.css](src/styles/base.css) defines the theme and document defaults. [overrides.css](src/styles/overrides.css) loads last so contrast, responsive layout and reduced motion take precedence.
 
 ## Colors
 
@@ -296,7 +298,7 @@ Two 44px chevron links frame the National Pokédex number. Use pale screen panel
 
 Follow the order of the search results, suggestions or filtered grid that opened the record. Other visits follow National Pokédex order. Back restores the originally selected row and scroll position. When stepping, keep the controls in place and bring the new record in from the corresponding side over 160ms, moving 0.5rem. Both reduced-motion settings skip this transition.
 
-The specimen sits on a flat circular registration target beside its identity, types, and ruled facts. The entry description spans below. The footprint has a 44px stamp with a pixelated image; show honest “No footprint” text for absent/transparent assets. Keep its styles under `.pokemon-detail-footprint*` in the shared stylesheet.
+The specimen sits on a flat circular registration target beside its identity, types, and ruled facts. The entry description spans below. The footprint has a 44px stamp with a pixelated image. Show “No footprint” for absent or transparent assets. Keep its styles under `.pokemon-detail-footprint*` in [detail.css](src/styles/detail.css).
 
 The cry player uses a labeled 44px-minimum button, a meter, and progress feedback. It offers manual replay, a readable loading/error state, and one attempted autoplay per entry when allowed. Its bars visualize AudioContext frequency data when the audio graph is available; they are decorative to assistive technology and are not a time-domain waveform or calibrated sound-level reading.
 

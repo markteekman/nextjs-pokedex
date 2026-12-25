@@ -1,0 +1,158 @@
+/* --- Catalog counts, cards, filter summary, and pagination --- */
+
+.pokedex-index-count,
+.pokeslot-number {
+  font-variant-numeric: tabular-nums;
+}
+
+.pokedex-index-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+}
+
+.pokedex-grid {
+  gap: 1px;
+  border: 1px solid var(--screen-rule, rgb(225 253 255 / 0.52));
+  border-radius: 0.375rem;
+  background-color: var(--screen-rule, rgb(225 253 255 / 0.52));
+  overflow: hidden;
+}
+
+.pokedex-grid > li {
+  background-color: var(--screen-panel, rgb(6 132 174 / 0.2));
+}
+
+.pokeslot {
+  scale: 1;
+  transition-duration: 160ms;
+  transition-property: scale, background-color;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  background-color: transparent;
+  min-inline-size: 0;
+  min-block-size: 10.25rem;
+  overflow-wrap: anywhere;
+}
+
+.pokeslot:where(:hover, :focus-visible) {
+  background-color: var(--screen-hover, rgb(225 253 255 / 0.2));
+}
+
+.pokeslot:focus-visible {
+  outline: 2px solid var(--screen-ink, rgb(239 254 255 / 0.92));
+  outline-offset: -4px;
+}
+
+.pokeslot:active {
+  scale: 0.96;
+  background-color: rgb(6 89 124 / 0.12);
+}
+
+.pokeslot-number {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.625rem;
+  font-size: 0.625rem;
+  letter-spacing: 0.04em;
+}
+
+.pokeslot-image {
+  position: relative;
+  translate: 0 0;
+  filter: drop-shadow(0 3px 2px rgb(0 54 77 / 0.26));
+  transition-duration: 180ms;
+  transition-property: translate, filter;
+  transition-timing-function: cubic-bezier(0.2, 0, 0, 1);
+  aspect-ratio: 1;
+  inline-size: 88px;
+  max-inline-size: 100%;
+}
+
+/* Keep the loading mark available without another image request. */
+.pokeslot-image::before {
+  position: absolute;
+  opacity: 0;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none' stroke='black' stroke-width='1.8'%3E%3Ccircle cx='32' cy='32' r='28'/%3E%3Cpath d='M4 32H24M40 32H60'/%3E%3Ccircle cx='32' cy='32' r='8'/%3E%3Ccircle cx='32' cy='32' r='4'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+  inset: 11%;
+  background-color: var(--screen-ink);
+  content: "";
+}
+
+.pokeslot-image::before,
+.pokeslot-image img {
+  transition: opacity var(--artwork-fade) ease-out;
+}
+
+.pokeslot-image[data-placeholder]::before {
+  opacity: 0.32;
+  transition-duration: calc(var(--artwork-fade) / 2);
+}
+
+.pokeslot-image[data-placeholder] img {
+  opacity: 0;
+  transition: none;
+}
+
+.pokeslot:where(:hover, :focus-visible) .pokeslot-image {
+  translate: 0 -4px;
+  filter: drop-shadow(0 4px 2px rgb(0 54 77 / 0.32));
+}
+
+.pokedex-filter-controls {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-end: 0.75rem;
+}
+
+.pokedex-filter-summary {
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
+
+.pokedex-filter-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pokedex-filter-empty {
+  padding-block: 1.5rem;
+  text-wrap: pretty;
+}
+
+.pokedex-pagination {
+  display: grid;
+  gap: 0.625rem;
+  margin-block-start: 1rem;
+  color: var(--screen-ink, #063e51);
+  text-align: center;
+}
+
+.pokedex-load-more {
+  cursor: pointer;
+  border: 1px solid var(--screen-outline, #09607a);
+  border-radius: 0.25rem;
+  background-color: var(--screen-panel, rgb(225 253 255 / 0.35));
+  padding: 0.75rem 1rem;
+  min-block-size: 44px;
+}
+
+.pokedex-load-more:where(:hover, :focus-visible) {
+  background-color: var(--screen-hover, rgb(225 253 255 / 0.55));
+}
+
+.pokedex-load-more:focus-visible,
+.pokedex-pagination-end:focus {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+.pokedex-load-more[aria-disabled="true"] {
+  cursor: wait;
+}
+
+.pokedex-load-status {
+  min-block-size: 1.5em;
+  font-size: 0.875rem;
+  text-wrap: pretty;
+}
